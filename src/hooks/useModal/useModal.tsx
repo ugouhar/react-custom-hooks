@@ -1,4 +1,4 @@
-import { ReactNode, useState } from "react";
+import { ReactNode, useCallback, useEffect, useState } from "react";
 import "./modal.css";
 
 /**
@@ -11,20 +11,37 @@ import "./modal.css";
 
 type ModalViewProps = {
   content: ReactNode;
-  show: boolean;
+  isOpen: boolean;
   onRequestClose: () => void;
 };
 
-const ModalView = ({ content, show, onRequestClose }: ModalViewProps) => {
-  const onBackdropClick = (e) => {
+const ModalView = ({ content, isOpen, onRequestClose }: ModalViewProps) => {
+  const onBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) {
       onRequestClose();
     }
   };
+
+  const handleEscPress = useCallback(
+    (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onRequestClose();
+      }
+    },
+    [onRequestClose],
+  );
+
+  useEffect(() => {
+    if (isOpen) {
+      document.addEventListener("keydown", handleEscPress);
+    }
+    return () => document.removeEventListener("keydown", handleEscPress);
+  }, [isOpen, handleEscPress]);
+
   return (
-    show && (
+    isOpen && (
       <div className="custom-modal" onClick={onBackdropClick}>
-        <div className="content">
+        <div className="content" role="dialog" aria-modal="true">
           <button
             type="button"
             className="btn-close-modal"
@@ -46,7 +63,7 @@ export const useModal = () => {
   const close = () => setIsOpen(false);
 
   const Modal = ({ content }: { content: ReactNode }) => (
-    <ModalView content={content} show={isOpen} onRequestClose={close} />
+    <ModalView content={content} isOpen={isOpen} onRequestClose={close} />
   );
 
   return [Modal, open, close] as const;
