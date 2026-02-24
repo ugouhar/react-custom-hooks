@@ -1,27 +1,27 @@
 .custom-modal {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100vw;
-  height: 100vh;
+  position: fixed;
+  inset: 0;
   background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
 }
 
 .custom-modal .content {
   position: relative;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
   border: 5px solid orange;
-  max-width: max-content;
   min-width: 200px;
   min-height: 100px;
+  max-width: 90vw;
   background-color: white;
   padding: 12px;
+  cursor: default;
 }
 
 .custom-modal .content .btn-close-modal {
   position: absolute;
   right: 6px;
   top: 6px;
+  cursor: pointer;
 }
