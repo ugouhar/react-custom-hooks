@@ -10,10 +10,10 @@ export const ModalDemo = () => {
         onRequestClose={onClose}
         onBackdropClick={onBackdropClick}
       >
-        <h2>Hello world</h2>
+        <h3>Hello world</h3>
       </Modal>
       <button onClick={onOpen}>Open</button>
-      <h1>Custom Hooks</h1>
+      <h2>Custom Hooks</h2>
     </>
   );
 };
