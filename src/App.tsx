@@ -1,4 +1,4 @@
-import { useModal } from "./hooks/useModal/useModals";
+import { useModal } from "./hooks/useModal/useModal";
 
 export default function App() {
   const [Modal, open] = useModal();
