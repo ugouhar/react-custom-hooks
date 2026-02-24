@@ -16,51 +16,50 @@ type ModalViewProps = {
 };
 
 const ModalView = ({ content, isOpen, onRequestClose }: ModalViewProps) => {
-  const onBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) {
       onRequestClose();
     }
   };
 
-  const handleEscPress = useCallback(
-    (e: KeyboardEvent) => {
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         onRequestClose();
       }
-    },
-    [onRequestClose],
-  );
+    };
 
-  useEffect(() => {
-    if (isOpen) {
-      document.addEventListener("keydown", handleEscPress);
-    }
-    return () => document.removeEventListener("keydown", handleEscPress);
-  }, [isOpen, handleEscPress]);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onRequestClose]);
+
+  if (!isOpen) {
+    return null;
+  }
 
   return (
-    isOpen && (
-      <div className="custom-modal" onClick={onBackdropClick}>
-        <div className="content" role="dialog" aria-modal="true">
-          <button
-            type="button"
-            className="btn-close-modal"
-            onClick={onRequestClose}
-          >
-            x
-          </button>
-          {content}
-        </div>
+    <div className="custom-modal" onClick={handleBackdropClick}>
+      <div className="content" role="dialog" aria-modal="true">
+        <button
+          type="button"
+          className="btn-close-modal"
+          onClick={onRequestClose}
+        >
+          x
+        </button>
+        {content}
       </div>
-    )
+    </div>
   );
 };
 
 export const useModal = () => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const open = () => setIsOpen(true);
-  const close = () => setIsOpen(false);
+  const open = useCallback(() => setIsOpen(true), []);
+  const close = useCallback(() => setIsOpen(false), []);
 
   const Modal = ({ content }: { content: ReactNode }) => (
     <ModalView content={content} isOpen={isOpen} onRequestClose={close} />
