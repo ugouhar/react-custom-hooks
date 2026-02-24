@@ -25,6 +25,17 @@ const ModalView = ({ content, isOpen, onRequestClose }: ModalViewProps) => {
   useEffect(() => {
     if (!isOpen) return;
 
+    const prevOverflowState = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = prevOverflowState;
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         onRequestClose();
@@ -65,5 +76,5 @@ export const useModal = () => {
     <ModalView content={content} isOpen={isOpen} onRequestClose={close} />
   );
 
-  return [Modal, open, close] as const;
+  return [Modal, open, close, isOpen] as const;
 };
