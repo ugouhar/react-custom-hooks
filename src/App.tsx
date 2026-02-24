@@ -1,5 +1,5 @@
 import { Modal } from "./components/Modal/Modal";
-import { useModal } from "./hooks/useModal/useModal";
+import { useModal } from "./hooks/useModal";
 
 export default function App() {
   const { isOpen, onOpen, onClose, onBackdropClick } = useModal();
