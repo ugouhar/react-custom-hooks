@@ -1,24 +1,17 @@
-export const useLocalStorage = () => {
-  const getItem = (key: string) => {
-    return localStorage.getItem(key);
+import { useEffect, useState } from "react";
+
+export const useLocalStorage = (key: string) => {
+  const [value, _setValue] = useState("");
+
+  useEffect(() => {
+    _setValue(localStorage.getItem(key) ?? "");
+  }, [key]);
+
+  const setValue = (value: string) => {
+    _setValue(value);
+
+    localStorage.setItem(key, value);
   };
 
-  const setItem = (key: string, value: any) => {
-    let strValue = value;
-    if (typeof value !== "string") {
-      strValue = JSON.stringify(value);
-    }
-
-    localStorage.setItem(key, strValue);
-  };
-
-  const removeItem = (key: string) => {
-    localStorage.removeItem(key);
-  };
-
-  const clear = () => {
-    localStorage.clear();
-  };
-
-  return [getItem, setItem, removeItem, clear] as const;
+  return [value, setValue] as const;
 };
